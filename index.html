@@ -1,330 +1,365 @@
+<index class="html"></index>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tarun Akula Portfolio</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Inter', sans-serif;
-      background: linear-gradient(120deg, #1e293b, #0f172a);
-      color: #f8fafc;
-      line-height: 1.6;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manikanta Family Restaurant | Menu</title>
+    <style>
+        /* Modern CSS Variables */
+        :root {
+            --primary-color: #ff6600;
+            --secondary-color: #ff8533;
+            --bg-color: #fff7e6;
+            --text-dark: #333;
+            --text-light: #fff;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --whatsapp-green: #25D366;
+        }
 
-    header {
-      background: rgba(255, 255, 255, 0.08);
-      position: sticky;
-      top: 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 2rem;
-      backdrop-filter: blur(8px);
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-    header h1 {
-      margin: 0;
-      color: #60a5fa;
-      font-weight: 800;
-      font-size: 1.4rem;
-    }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-bottom: 120px;
+        }
 
-    nav a {
-      color: #cbd5e1;
-      text-decoration: none;
-      margin-left: 1rem;
-      font-weight: 600;
-    }
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            margin-bottom: 20px;
+        }
 
-    nav a:hover {
-      color: #38bdf8;
-    }
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            letter-spacing: 0.5px;
+        }
 
-    .hero {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      max-width: 1000px;
-      margin: 4rem auto;
-      padding: 1rem 2rem;
-    }
+        header p {
+            margin-top: 8px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
 
-    .hero-text {
-      flex: 1 1 400px;
-      padding-right: 2rem;
-    }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 15px;
+        }
 
-    .hero-text h2 {
-      color: #60a5fa;
-      font-size: 2.2rem;
-      margin: 0 0 0.5rem;
-    }
+        .menu-section-title {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
 
-    .hero-text p {
-      color: #94a3b8;
-    }
+        /* Accordion Style Category */
+        .menu-category {
+            background: var(--card-bg);
+            border-radius: 16px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid rgba(255, 102, 0, 0.1);
+        }
 
-    .hero img {
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      object-fit: cover;
-      box-shadow: 0 0 40px rgba(37, 99, 235, 0.4);
-      transition: transform 0.5s ease;
-    }
+        .category-trigger {
+            width: 100%;
+            background: none;
+            border: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            cursor: pointer;
+            outline: none;
+        }
 
-    .hero img:hover {
-      transform: scale(1.05);
-    }
+        .category-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
 
-    .btn {
-      display: inline-block;
-      margin-top: 1.5rem;
-      background: linear-gradient(90deg, #4f46e5, #06b6d4);
-      color: white;
-      padding: 10px 20px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 700;
-      transition: 0.3s ease;
-    }
+        .category-icon {
+            margin-right: 12px;
+        }
 
-    .btn:hover {
-      opacity: 0.9;
-      transform: scale(1.03);
-    }
+        .arrow-icon {
+            width: 24px;
+            height: 24px;
+            fill: var(--primary-color);
+            transition: transform 0.4s ease;
+        }
 
-    section {
-      max-width: 1000px;
-      margin: 3rem auto;
-      padding: 1rem 2rem;
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 10px;
-    }
+        .menu-items-wrapper {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background-color: #fff;
+        }
 
-    h2 {
-      color: #60a5fa;
-      margin-bottom: 1rem;
-    }
+        .menu-category.open .menu-items-wrapper {
+            max-height: 1000px;
+        }
 
-    .skills, .projects, .certificates, .tools {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1rem;
-    }
+        .menu-category.open .arrow-icon {
+            transform: rotate(180deg);
+        }
 
-    .card {
-      background: rgba(255, 255, 255, 0.08);
-      padding: 1rem;
-      border-radius: 8px;
-      transition: transform 0.3s ease;
-    }
+        .menu-list {
+            padding: 0 20px 20px 20px;
+        }
 
-    .card:hover {
-      transform: translateY(-6px);
-    }
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
 
-    .cert-card {
-      text-align: center;
-    }
+        .item-price {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
 
-    footer {
-      text-align: center;
-      color: #94a3b8;
-      margin: 3rem 0;
-    }
+        /* Contact Section */
+        .contact-section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
 
-    a.certificate-btn {
-      display: inline-block;
-      background: #06b6d4;
-      color: white;
-      padding: 6px 12px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      margin-top: 0.5rem;
-    }
+        .contact-section h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
 
-    a.certificate-btn:hover {
-      background: #4f46e5;
-    }
+        .contact-info {
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
 
-    .social-links a {
-      display: inline-block;
-      margin: 0 8px;
-      color: #60a5fa;
-      font-weight: 600;
-      text-decoration: none;
-    }
+        .contact-info a {
+            color: var(--primary-color);
+            text-decoration: none;
+            display: block;
+            margin: 5px 0;
+        }
 
-    .social-links a:hover {
-      color: #38bdf8;
-    }
-  </style>
+        .location-btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: transform 0.2s;
+        }
+
+        .location-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            background-color: var(--whatsapp-green);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            z-index: 999;
+            text-decoration: none;
+            font-size: 30px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+            left: 0;
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        /* Tap highlight removal for mobile */
+        button,
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
 </head>
+
 <body>
-  <header>
-    <h1>Tarun Akula</h1>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#education">Education</a>
-      <a href="#skills">Skills</a>
-      <a href="#tools">Tools</a>
-      <a href="#projects">Projects</a>
-      <a href="#certificates">Certificates</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+    <header>
+        <h1>Manikanta Family Restaurant</h1>
+        <p>A taste of tradition in every bite</p>
+    </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="hero-text">
-      <h2>Hi, I'm Tarun 👋</h2>
-      <p>
-        I’m a passionate Web Developer & Data Analyst who loves creating visually appealing, data-driven web applications.
-        My focus is on combining logical data insights with creative web design to deliver impactful solutions.
-      </p>
-      <a class="btn" href="https://drive.google.com/file/d/1zhygK301isGYhK4t-AYucw6JB6AdQoM7/view?usp=sharing" target="_blank">View CV</a>
+    <div class="container">
+        <h2 class="menu-section-title">Menu</h2>
+
+        <!-- Starters -->
+        <section class="menu-category">
+            <button class="category-trigger" onclick="toggleMenu(this)">
+                <span class="category-title">
+                    <span class="category-icon">🥗</span>Starters
+                </span>
+                <svg class="arrow-icon" viewBox="0 0 24 24">
+                    <path d="M7 10l5 5 5-5z" />
+                </svg>
+            </button>
+            <div class="menu-items-wrapper">
+                <div class="menu-list">
+                    <div class="menu-item"><span>Paneer Tikka</span><span class="item-price">₹150</span></div>
+                    <div class="menu-item"><span>Chicken 65</span><span class="item-price">₹180</span></div>
+                    <div class="menu-item"><span>Veg Spring Roll</span><span class="item-price">₹120</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Course -->
+        <section class="menu-category">
+            <button class="category-trigger" onclick="toggleMenu(this)">
+                <span class="category-title">
+                    <span class="category-icon">🍲</span>Main Course
+                </span>
+                <svg class="arrow-icon" viewBox="0 0 24 24">
+                    <path d="M7 10l5 5 5-5z" />
+                </svg>
+            </button>
+            <div class="menu-items-wrapper">
+                <div class="menu-list">
+                    <div class="menu-item"><span>Butter Chicken</span><span class="item-price">₹250</span></div>
+                    <div class="menu-item"><span>Paneer Butter Masala</span><span class="item-price">₹220</span></div>
+                    <div class="menu-item"><span>Veg Biryani</span><span class="item-price">₹180</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Drinks -->
+        <section class="menu-category">
+            <button class="category-trigger" onclick="toggleMenu(this)">
+                <span class="category-title">
+                    <span class="category-icon">🥤</span>Drinks
+                </span>
+                <svg class="arrow-icon" viewBox="0 0 24 24">
+                    <path d="M7 10l5 5 5-5z" />
+                </svg>
+            </button>
+            <div class="menu-items-wrapper">
+                <div class="menu-list">
+                    <div class="menu-item"><span>Fresh Lime Soda</span><span class="item-price">₹50</span></div>
+                    <div class="menu-item"><span>Mango Lassi</span><span class="item-price">₹80</span></div>
+                    <div class="menu-item"><span>Soft Drinks</span><span class="item-price">₹40</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Desserts -->
+        <section class="menu-category">
+            <button class="category-trigger" onclick="toggleMenu(this)">
+                <span class="category-title">
+                    <span class="category-icon">🍨</span>Desserts
+                </span>
+                <svg class="arrow-icon" viewBox="0 0 24 24">
+                    <path d="M7 10l5 5 5-5z" />
+                </svg>
+            </button>
+            <div class="menu-items-wrapper">
+                <div class="menu-list">
+                    <div class="menu-item"><span>Gulab Jamun</span><span class="item-price">₹70</span></div>
+                    <div class="menu-item"><span>Ice Cream</span><span class="item-price">₹60</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Location Query Section -->
+        <section class="contact-section">
+            <h3>Contact & Location</h3>
+            <div class="contact-info">
+                <p>Email: <a href="mailto:manikantaakula77@gmail.com">manikantaakula77@gmail.com</a></p>
+                <p>WhatsApp/Call: <a href="tel:8341950743">8341950743</a></p>
+            </div>
+            <a href="#" class="location-btn" onclick="openLocation(event)">
+                📍 Find Our Location
+            </a>
+        </section>
     </div>
-    <img src="photo.png" alt="Tarun Akula">
-  </section>
 
-  <!-- About Section -->
-  <section id="about">
-    <h2>About Me</h2>
-    <p>
-      Hello! I'm <strong>Tarun Akula</strong> — a Web Developer and aspiring Data Analyst currently pursuing my 
-      <strong>Master of Computer Applications (MCA)</strong> at Lovely Professional University, Punjab.
-      I have a strong interest in creating web applications that combine elegant design with functional, data-driven insights.
-      <br><br>
-      My technical journey began during my undergraduate studies, where I learned the foundations of programming, databases, and analytics.
-      Today, I enjoy exploring tools like Python, SQL, Power BI, and Tableau, and transforming data into clear, actionable insights.
-    </p>
-  </section>
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/918341950743?text=Hi! I would like to inquire about the menu." class="whatsapp-float" target="_blank">
+        <svg style="width:35px;height:35px" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.63C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.71 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.66 20.15 9.3 19.81 8.1 19.14L7.76 18.94L4.65 19.76L5.48 16.73L5.26 16.38C4.52 15.22 4.14 13.87 4.14 11.91C4.14 7.37 7.84 3.67 12.05 3.67M9.53 7.62C9.36 7.62 9.09 7.69 8.87 7.93C8.65 8.16 8.03 8.74 8.03 9.92C8.03 11.1 8.88 12.23 9 12.4C9.12 12.57 10.68 15.15 13.11 16.08C15.13 16.85 15.54 16.69 15.97 16.65C16.4 16.61 17.37 16.07 17.57 15.5C17.77 14.93 17.77 14.44 17.71 14.34C17.65 14.24 17.48 14.18 17.23 14.06C16.97 13.93 15.72 13.32 15.49 13.23C15.26 13.15 15.1 13.11 14.92 13.36C14.75 13.62 14.28 14.18 14.14 14.34C14 14.5 13.85 14.53 13.6 14.41C13.35 14.28 12.54 14.02 11.58 13.16C10.83 12.5 10.33 11.68 10.18 11.43C10.03 11.18 10.16 11.05 10.29 10.92C10.4 10.81 10.53 10.64 10.66 10.47C10.79 10.3 10.83 10.18 10.91 10C11 9.83 10.96 9.68 10.89 9.53C10.83 9.39 10.33 8.16 10.12 7.64C9.92 7.15 9.72 7.21 9.57 7.21C9.42 7.21 9.53 7.62 9.53 7.62Z" />
+        </svg>
+    </a>
 
-  <!-- Education Section -->
-  <section id="education">
-    <h2>Education</h2>
-    <div class="card">
-      <h3>Master of Computer Applications (MCA)</h3>
-      <p><strong>Lovely Professional University, Punjab</strong></p>
-      <p>Expected Graduation: 2026</p>
-    </div>
-    <div class="card">
-      <h3>Bachelor of Computer Applications (BCA)</h3>
-      <p><strong>Andhra University, Visakhapatnam</strong></p>
-      <p>Graduated: 2023</p>
-    </div>
-    <div class="card">
-      <h3>Secondary Education</h3>
-      <p><strong>Narayana College</strong></p>
-      <p>Completed: 2018</p>
-    </div>
-  </section>
+    <footer>
+        <p>Manikanta Family Restaurant • Quality Since 1998</p>
+    </footer>
 
-  <!-- Skills Section -->
-  <section id="skills">
-    <h2>Skills</h2>
-    <div class="skills">
-      <div class="card">Python</div>
-      <div class="card">Statistics & Machine Learning</div>
-      <div class="card">SQL & MongoDB</div>
-      <div class="card">HTML, CSS, JavaScript</div>
-      <div class="card">Data Visualization & Reporting</div>
-    </div>
-  </section>
+    <script>
+        function toggleMenu(button) {
+            const currentCategory = button.parentElement;
+            const isOpen = currentCategory.classList.contains('open');
+            document.querySelectorAll('.menu-category').forEach(cat => cat.classList.remove('open'));
+            if (!isOpen) currentCategory.classList.add('open');
+        }
 
-  <!-- Tools Section -->
-  <section id="tools">
-    <h2>Tools</h2>
-    <div class="tools">
-      <div class="card">GitHub</div>
-      <div class="card">Power BI</div>
-      <div class="card">Tableau</div>
-      <div class="card">VS Code</div>
-      <div class="card">Excel</div>
-    </div>
-  </section>
-
-  <!-- Projects Section -->
-  <section id="projects">
-    <h2>Projects</h2>
-    <div class="projects">
-      <div class="card">
-        <h3>Student Management System</h3>
-        <p>
-          A full-stack web application for managing student records efficiently. 
-          Includes CRUD operations, student progress tracking, and secure login for administrators.
-          <br><br>
-          <strong>Technologies:</strong> HTML, CSS, JavaScript, Python (Flask), SQLite  
-        </p>
-        <a class="btn" href="https://student-management-system-s66s.onrender.com" target="_blank">View Project</a>
-      </div>
-      <div class="card">
-        <h3>Weather App</h3>
-        <p>
-          A responsive web app that provides live weather updates using an external API. 
-          Displays temperature, humidity, and conditions dynamically for any city entered by the user.
-          <br><br>
-          <strong>Technologies:</strong> HTML, CSS, JavaScript, OpenWeather API  
-        </p>
-        <a class="btn" href="https://tarun836.github.io/weather-app/" target="_blank">View Project</a>
-      </div>
-      <div class="card">
-        <h3>Meal Finder</h3>
-        <p>
-          A web-based recipe explorer that allows users to search meals by ingredients, cuisine, or category. 
-          Integrates with the MealDB API for instant results.
-          <br><br>
-          <strong>Technologies:</strong> HTML, CSS, JavaScript, TheMealDB API  
-        </p>
-        <a class="btn" href="https://tarun836.github.io/Meal-finder/" target="_blank">View Project</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Certificates Section -->
-  <section id="certificates">
-    <h2>Certificates</h2>
-    <div class="certificates">
-      <div class="card cert-card">
-        <h3>Python for Data Science</h3>
-        <p>Issued by Learnbay • 12/12/2023<br>ID: 132fq8o</p>
-        <iframe src="data science.pdf#toolbar=0" width="100%" height="400px" style="border-radius:10px;border:none;"></iframe>
-        <a class="certificate-btn" href="data science.pdf" target="_blank">Download Certificate</a>
-      </div>
-      <div class="card cert-card">
-        <h3>SQL & MongoDB</h3>
-        <p>Issued by Learnbay • 11/07/2024<br>ID: 977oh8o</p>
-        <iframe src="sql and mongodb.pdf#toolbar=0" width="100%" height="400px" style="border-radius:10px;border:none;"></iframe>
-        <a class="certificate-btn" href="sql and mongodb.pdf" target="_blank">Download Certificate</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Email: <a href="mailto:tarunakula836@gmail.com" style="color:#38bdf8">tarunakula836@gmail.com</a></p>
-    <p>GitHub: <a href="https://github.com/TARUN836" style="color:#38bdf8" target="_blank">github.com/TARUN836</a></p>
-    <p>LinkedIn: <a href="https://www.linkedin.com/in/tarun-kumar-akula-6a289228a/" style="color:#38bdf8" target="_blank">linkedin.com/in/tarun-kumar-akula</a></p>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="social-links">
-      <a href="https://github.com/TARUN836" target="_blank">GitHub</a> |
-      <a href="https://www.linkedin.com/in/tarun-kumar-akula-6a289228a/" target="_blank">LinkedIn</a>
-    </div>
-    <p>© <span id="year"></span> Tarun Akula — Built with ❤️ using HTML</p>
-  </footer>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+        function openLocation(e) {
+            e.preventDefault();
+            // This attempts to open the user's current location in maps
+            // or a general "restaurants near me" search if used as a generic template
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    window.open(`https://www.google.com/maps/search/restaurants/@${lat},${lon},15z`, '_blank');
+                }, function() {
+                    window.open('https://www.google.com/maps/search/Manikanta+Family+Restaurant', '_blank');
+                });
+            } else {
+                window.open('https://www.google.com/maps/search/Manikanta+Family+Restaurant', '_blank');
+            }
+        }
+    </script>
 </body>
+
 </html>
